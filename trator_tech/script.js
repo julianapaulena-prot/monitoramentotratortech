@@ -616,4 +616,4 @@ verificarSeguranca();
 
 setInterval(() => {
     verificarSeguranca();
-}, 5000);
+}, 2000);
