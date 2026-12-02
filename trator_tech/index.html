@@ -1,0 +1,427 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TratorTech 4.0</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            🚜
+            <span>TratorTech<br><small>4.0</small></span>
+        </div>
+
+        <nav>
+            <button class="menu-btn active" onclick="mostrarPagina('dashboard', this)">
+                🏠 Dashboard
+            </button>
+
+            <button class="menu-btn" onclick="mostrarPagina('sensores', this)">
+                📡 Sensores
+            </button>
+
+            <button class="menu-btn" onclick="mostrarPagina('manutencao', this)">
+                🔧 Manutenção
+            </button>
+
+            <button class="menu-btn" onclick="mostrarPagina('seguranca', this)">
+                🛡️ Segurança
+            </button>
+
+            <button class="menu-btn" onclick="mostrarPagina('historico', this)">
+                📊 Histórico
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Trator conectado</p>
+            <strong>● Online</strong>
+        </div>
+
+    </aside>
+
+
+    <!-- CONTEÚDO -->
+    <main class="main">
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="pagina">
+
+            <div class="topo">
+                <div>
+                    <h1>Monitoramento do Trator</h1>
+                    <p>Acompanhe o funcionamento da máquina em tempo real.</p>
+                </div>
+
+                <div class="trator-status">
+                    <span id="statusBolinha">●</span>
+                    <span id="statusTexto">Operando normalmente</span>
+                </div>
+            </div>
+
+
+            <!-- IDENTIFICAÇÃO -->
+            <div class="tractor-card">
+
+                <div class="tractor-info">
+
+                    <span class="tag">TRATOR TR-001</span>
+
+                    <h2>John Deere • Série Agrícola</h2>
+
+                    <p>
+                        Sistema de monitoramento inteligente
+                        para manutenção e segurança.
+                    </p>
+
+                    <button class="btn-primary" onclick="simularMonitoramento()">
+                        ▶ Simular monitoramento
+                    </button>
+
+                </div>
+
+                <div class="tractor-icon">
+                    🚜
+                </div>
+
+            </div>
+
+
+            <!-- CARDS -->
+            <div class="cards">
+
+                <div class="card">
+                    <div class="card-icon"></div>
+                    <p>Temperatura</p>
+                    <h2><span id="temperatura">82</span> °C</h2>
+                    <small id="tempStatus">Normal</small>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"></div>
+                    <p>Horímetro</p>
+                    <h2><span id="horimetro">1248</span> h</h2>
+                    <small>Horas trabalhadas</small>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"></div>
+                    <p>Combustível</p>
+                    <h2><span id="combustivel">68</span>%</h2>
+                    <small>Nível atual</small>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"></div>
+                    <p>Rotação</p>
+                    <h2><span id="rpm">1800</span></h2>
+                    <small>RPM do motor</small>
+                </div>
+
+            </div>
+
+
+            <!-- ALERTA -->
+            <div id="alerta" class="alerta normal">
+                <strong>✓ Sistema normal</strong>
+                <p>Nenhuma irregularidade detectada no momento.</p>
+            </div>
+
+
+            <!-- GRÁFICO -->
+            <div class="grafico-box">
+
+                <div class="titulo-box">
+                    <div>
+                        <h2>Temperatura do motor</h2>
+                        <p>Monitoramento em tempo real</p>
+                    </div>
+
+                    <span class="badge">TEMPO REAL</span>
+                </div>
+
+                <canvas id="graficoTemperatura"></canvas>
+
+            </div>
+
+        </section>
+
+
+        <!-- SENSORES -->
+        <section id="sensores" class="pagina escondida">
+
+            <div class="topo">
+                <div>
+                    <h1>Sensores</h1>
+                    <p>Dados coletados pelo sistema do trator.</p>
+                </div>
+            </div>
+
+            <div class="sensor-grid">
+
+                <div class="sensor">
+                    <span>🌡️</span>
+                    <h3>Temperatura do motor</h3>
+                    <strong id="sensorTemperatura">82 °C</strong>
+                    <small>Normal</small>
+                </div>
+
+                <div class="sensor">
+                    <span>🛢️</span>
+                    <h3>Pressão do óleo</h3>
+                    <strong>4,2 bar</strong>
+                    <small>Normal</small>
+                </div>
+
+                <div class="sensor">
+                    <span>📳</span>
+                    <h3>Vibração</h3>
+                    <strong>0,8 mm/s</strong>
+                    <small>Normal</small>
+                </div>
+
+                <div class="sensor">
+                    <span>🔋</span>
+                    <h3>Bateria</h3>
+                    <strong>12,7 V</strong>
+                    <small>Normal</small>
+                </div>
+
+                <div class="sensor">
+                    <span>⚙️</span>
+                    <h3>Rotação</h3>
+                    <strong id="sensorRPM">1800 RPM</strong>
+                    <small>Normal</small>
+                </div>
+
+                <div class="sensor">
+                    <span>📍</span>
+                    <h3>Localização</h3>
+                    <strong>Área agrícola</strong>
+                    <small>GPS conectado</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MANUTENÇÃO -->
+        <section id="manutencao" class="pagina escondida">
+
+            <div class="topo">
+                <div>
+                    <h1>Manutenção</h1>
+                    <p>Controle das revisões preventivas do trator.</p>
+                </div>
+
+                <button class="btn-primary" onclick="registrarManutencao()">
+                    + Registrar manutenção
+                </button>
+            </div>
+
+
+            <div class="manutencao-status">
+
+                <div class="maintenance-card green">
+                    <span>✓</span>
+                    <h3>Manutenção em dia</h3>
+                    <p>Última revisão</p>
+                    <strong>1.000 horas</strong>
+                </div>
+
+                <div class="maintenance-card yellow">
+                    <span>!</span>
+                    <h3>Próxima revisão</h3>
+                    <p>Programada para</p>
+                    <strong>1.250 horas</strong>
+                </div>
+
+                <div class="maintenance-card blue">
+                    <span>⏱</span>
+                    <h3>Restam</h3>
+                    <p>Até a manutenção</p>
+                    <strong id="horasRestantes">2 horas</strong>
+                </div>
+
+            </div>
+
+
+            <div class="table-box">
+
+                <h2>Plano de manutenção</h2>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Serviço</th>
+                            <th>Última</th>
+                            <th>Próxima</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Troca de óleo</td>
+                            <td>1.000 h</td>
+                            <td>1.250 h</td>
+                            <td><span class="status green-status">Em dia</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Filtro de óleo</td>
+                            <td>1.000 h</td>
+                            <td>1.250 h</td>
+                            <td><span class="status green-status">Em dia</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Filtro de ar</td>
+                            <td>1.050 h</td>
+                            <td>1.300 h</td>
+                            <td><span class="status green-status">Em dia</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Revisão geral</td>
+                            <td>1.000 h</td>
+                            <td>1.500 h</td>
+                            <td><span class="status green-status">Em dia</span></td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEGURANÇA -->
+        <section id="seguranca" class="pagina escondida">
+
+            <div class="topo">
+                <div>
+                    <h1>Segurança</h1>
+                    <p>Monitoramento dos sistemas de segurança.</p>
+                </div>
+            </div>
+
+
+            <div class="security-grid">
+
+                <div class="security-card">
+                    <span>🔑</span>
+                    <h3>Ignição</h3>
+                    <strong>Normal</strong>
+                    <small>Chave autorizada</small>
+                </div>
+
+                <div class="security-card">
+                    <span>📍</span>
+                    <h3>Localização</h3>
+                    <strong>Área autorizada</strong>
+                    <small>GPS ativo</small>
+                </div>
+
+                <div class="security-card">
+                    <span>🚜</span>
+                    <h3>Movimento</h3>
+                    <strong>Detectado</strong>
+                    <small>Trator em operação</small>
+                </div>
+
+                <div class="security-card">
+                    <span>📳</span>
+                    <h3>Vibração</h3>
+                    <strong>Normal</strong>
+                    <small>Sem irregularidades</small>
+                </div>
+
+            </div>
+
+
+            <div class="security-action">
+
+                <h2>Teste de segurança</h2>
+
+                <p>
+                    Utilize o botão abaixo para simular uma situação
+                    de alerta no sistema.
+                </p>
+
+                <button class="btn-danger" onclick="simularAlerta()">
+                    🚨 Simular alerta de segurança
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- HISTÓRICO -->
+        <section id="historico" class="pagina escondida">
+
+            <div class="topo">
+                <div>
+                    <h1>Histórico</h1>
+                    <p>Registro das atividades do trator.</p>
+                </div>
+            </div>
+
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <span>🔧</span>
+                    <div>
+                        <h3>Troca de óleo</h3>
+                        <p>Manutenção preventiva realizada.</p>
+                        <small>05/09/2026 • 1.000 horas</small>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <span>🔧</span>
+                    <div>
+                        <h3>Troca do filtro de ar</h3>
+                        <p>Filtro substituído durante revisão.</p>
+                        <small>12/08/2026 • 950 horas</small>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <span>🔍</span>
+                    <div>
+                        <h3>Inspeção geral</h3>
+                        <p>Todos os sistemas verificados.</p>
+                        <small>20/07/2026 • 900 horas</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
